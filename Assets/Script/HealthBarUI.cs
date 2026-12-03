@@ -27,7 +27,7 @@ public class HealthBarUI : MonoBehaviour
     private void Start()
     {
         // Initialize the bar's internal value to match the slider's starting value
-        _bar.CurrentValue = healthSlider.value;
+        _bar.SetCurrentValue( healthSlider.value);
         _bar.OnValueChanged = () =>
         {
           healthSlider.value=_bar.CurrentValue;  

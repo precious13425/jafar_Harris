@@ -20,10 +20,10 @@ public class ButtonHelper : MonoBehaviour
 
     void OnclickAction()
     {
-       if(playBtnAccept)
-      AudioManager.instance.audiosystem.playBtnAccept();
+    //    if(playBtnAccept)
+    //   AudioManager.instance.audiosystem.playBtnAccept();
 
-       if(PlayBtnSelect)
-      AudioManager.instance.audiosystem.PlayBtnSelect();
+    //    if(PlayBtnSelect)
+    //   AudioManager.instance.audiosystem.PlayBtnSelect();
     }
 }

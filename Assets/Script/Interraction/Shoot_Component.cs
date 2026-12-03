@@ -61,7 +61,7 @@ public class Shoot_Component : MonoBehaviour
         Shoot_ready=false;
         USeBullet(1);
         OnShoot_Start?.Invoke();
-        Debug.LogWarning(Time.time+"??"+name);
+//        Debug.LogWarning(Time.time+"??"+name);
         Invoke(nameof(endattack),attack_recovery);
        // Debug.LogWarning(Time.time+"??"+name);
     }

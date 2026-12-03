@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3155810917846716583}
   - component: {fileID: 3155810917846716582}
   - component: {fileID: 3155810917846716581}
-  - component: {fileID: 1012068621}
   m_Layer: 5
   m_Name: fade canvas
   m_TagString: Untagged
@@ -113,25 +112,6 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!114 &1012068621
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3155810917846716580}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69456b2a680d9d348980705935402d7c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeUi:
-    fadecanvas: {fileID: 3155810917846716581}
-    TargetValue: 0
-    fade_duration: 0
-    timer: 0
-  fadeintime: 0.5
-  fade_OnStart: 1
 --- !u!1 &3155810918093689871
 GameObject:
   m_ObjectHideFlags: 0

@@ -48,4 +48,15 @@ public class Gamdata_SO : ScriptableObject
         OnCoinChange?.Invoke();
 
     }
+
+
+    public void NewRun()=>GameDirector.ins.NewRun();
+    public void QuitGame()=>GameDirector.ins.QuitGame();
+
+    public void ReLoadLevel()=>GameDirector.ins.Restart();
+
+
+
+
+
 }

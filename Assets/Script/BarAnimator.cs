@@ -16,8 +16,9 @@ using UnityEngine;
 /// </summary>
 public class BarAnimator
 {
-    public float CurrentValue;
-    public float TargetValue;
+    public float CurrentValue=>cur_value;
+    [SerializeField]float cur_value;
+    [SerializeField] float TargetValue;
     public float Duration;
     public bool UseUnscaledTime;
     public bool IsComplete = true;
@@ -32,6 +33,8 @@ public class BarAnimator
     /// Starts animating from CurrentValue to <paramref name="target"/>
     /// over <paramref name="duration"/> seconds.
     /// </summary>
+    
+    public void SetCurrentValue(float data)=>cur_value=data;
     public void AnimateTo(float target, float duration, bool useUnscaledTime = false, Action onComplete = null)
     {
         // Stop any animation already running before starting a new one.
@@ -47,7 +50,7 @@ public class BarAnimator
 
         if (duration <= 0f)
         {
-            CurrentValue = target;
+            cur_value = target;
             IsComplete = true;
             OnComplete?.Invoke();
             return;
@@ -71,7 +74,7 @@ public class BarAnimator
     {
         _elapsed += UseUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
         float t = Mathf.Clamp01(_elapsed / Duration);
-        CurrentValue = Mathf.Lerp(_startValue, TargetValue, t);
+        cur_value = Mathf.Lerp(_startValue, TargetValue, t);
         OnValueChanged?.Invoke();
         if (t >= 1f)
         {

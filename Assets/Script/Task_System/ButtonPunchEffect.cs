@@ -153,4 +153,7 @@ public class ButtonPunchEffect : MonoBehaviour
 
 
 
+    private void OnDestroy() {
+        StopAllCoroutines();
+    }
 }

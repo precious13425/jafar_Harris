@@ -11,10 +11,7 @@ public class Progression_data:ScriptableObject
     public int payCostBase = 25;
     public int payCostPerStep = 25;
 
-    [Header("Player effects")]
-    [Range(0f, 0.2f)] public float maxHealthGain = 0.04f;
-    
-
+   
    
     // ---- Runtime state (not serialized) ----
     int level;

@@ -12,7 +12,8 @@ public class pI_InputHandler : MonoBehaviour
 
 
     [Header("Interract call system")]
-    public KeyCode useKey,switchkey;
+    public KeyCode useKey,switchkey,PauseKey;
+    public UnityEvent OnPauseCall;
     
 
 
@@ -36,11 +37,14 @@ public class pI_InputHandler : MonoBehaviour
         hInput = Input.GetAxisRaw(HorizontalInput);
         vInput = Input.GetAxisRaw(VerticalInput);
 
+        if(Jf_Utils.IspointerOverUI())
+        return;
+
         //for the interraction
         if (Input.GetKeyDown(useKey))
         {
           activeWepon_so?.OnRaise();
-          Debug.LogWarning("First input");
+//          Debug.LogWarning("First input");
         }
 
         if (Input.GetKeyDown(switchkey))
@@ -50,6 +54,12 @@ public class pI_InputHandler : MonoBehaviour
           weponSwitch_Event.Invoke();
           gunactive=!gunactive;
           SwitchWepon();
+        }
+
+         if (Input.GetKeyDown(PauseKey))
+        {
+          OnPauseCall?.Invoke();
+//          Debug.LogWarning("First input");
         }
 
     } 

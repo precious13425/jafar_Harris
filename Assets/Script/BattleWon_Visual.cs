@@ -44,9 +44,9 @@ public class BattleWon_Visual : MonoBehaviour
     private void UpdateHud()
     {
          gamdata_SO.SaveCoin();
-        Leveltext.text=$"Lv {player.Getlevel()}";
-        coinLeveluptext.text=$"{gamdata_SO.Coinsaved.getvalue}/{progression_Data.PayCost}";
-        levelupslider.value=gamdata_SO.Coinsaved.getvalue/progression_Data.PayCost;
+       if(Leveltext) Leveltext.text=$"Lv {player.GetLevel()}";
+       if(coinLeveluptext) coinLeveluptext.text=$"{gamdata_SO.Coinsaved.getvalue}/{progression_Data.PayCost}";
+       if(levelupslider) levelupslider.value=gamdata_SO.Coinsaved.getvalue/progression_Data.PayCost;
     }
 
     private void UpdaUi(int obj)
@@ -58,6 +58,7 @@ public class BattleWon_Visual : MonoBehaviour
     {
         UpdateHud();
         parent_canvas.alpha=1;
+        parent_canvas.gameObject.SetActive(true);
         Gamdata_SO.isaggro=false;
         //healthtext.text=$"Hp {player}"
     }
@@ -69,7 +70,6 @@ public class BattleWon_Visual : MonoBehaviour
             gamdata_SO.SpendCoin(progression_Data.PayCost);
             progression_Data.LevelUp();
             UpdateHud();
-            player.SetLevel(progression_Data.Level);
         }
 
        

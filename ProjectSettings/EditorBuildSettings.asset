@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/main menu.unity
     guid: b0a0a9873a387a047911cf5b4ff70019
   - enabled: 1
-    path: Assets/Sealed Room.unity
-    guid: ec45691bed7fd604db159475841cadd8
+    path: Assets/Test Room.unity
+    guid: fc000fc1f0e661f40aad30cc7a1d86b2
   - enabled: 1
     path: Assets/greybox.unity
     guid: ce644d21cfb0c744bb17c384f6df4a58

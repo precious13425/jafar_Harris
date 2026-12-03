@@ -35,4 +35,10 @@ public class MainMenu : MonoBehaviour
        StopAllCoroutines();
         StartCoroutine(startplay(()=>onPressContinue?.Invoke()));
     }
+
+     public void QuitGame()
+    {
+       StopAllCoroutines();
+        StartCoroutine(startplay(()=>Application.Quit()));
+    }
 }

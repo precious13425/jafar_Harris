@@ -2,12 +2,22 @@ using System;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class GameDirector:Jf_Singleton<GameDirector>{
    
-     #region  gamestate
+    #region  gamestate
     public GameSate gameSate;
-   public bool isactive=true; 
+    public bool isactive=true; 
+
+   
+   public Player_SO player_SO;
+   public Gamdata_SO gamdata_SO;
+   public GameEvent RestartGame;
+
+    [SerializeField]bool autostart;
+
+
 
     public enum  GameSate
     {
@@ -16,10 +26,10 @@ public class GameDirector:Jf_Singleton<GameDirector>{
 
    [SerializeField]Jf_Utils.Jf_timer timer;
 
-    public UnityEvent Calm,Excalating,Climax,End,GameFinished;
+    public UnityEvent Calm,Excalating,Climax,End,GameFinished,OnNewRun;
     public event Action onGameFinished;
 
-      [SerializeField]DialoguePanel taskUi;
+    [SerializeField]DialoguePanel taskUi;
 
     #endregion
 
@@ -35,8 +45,13 @@ public class GameDirector:Jf_Singleton<GameDirector>{
 
     void Start()
     {
+       if(autostart)
         NewRun();
         _EnemyManager.OnEnemyKilled+=HandleTask;
+
+        if(RestartGame)
+        RestartGame.Register(Restart);
+
         counter=0;
     }
 
@@ -121,15 +136,36 @@ public class GameDirector:Jf_Singleton<GameDirector>{
        onGameFinished?.Invoke();
     }
 
+public float startwaittime=4;
     public void NewRun()
     {
         Calm?.Invoke();
         gameSate=GameSate.calm;
         Gamdata_SO.isaggro=true;
-        timer=new Jf_Utils.Jf_timer(10);
-
+        timer=new Jf_Utils.Jf_timer(startwaittime);
+        OnNewRun?.Invoke(); 
+        isactive=true;
 
     }
+
+
+  
+
+
+
+    public void Restart()
+    {
+        LevelLoad_System.FadeInScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+
+     public void QuitGame()
+    {
+        LevelLoad_System.FadeInScene(0);
+    }
+
+
+
 
     void OnDestroy()
     {

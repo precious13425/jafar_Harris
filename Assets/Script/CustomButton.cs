@@ -38,20 +38,20 @@ public class CustomButton : Selectable,
     }
 
 
-    protected override void Reset()
-    {
-        base.Reset();
+    // protected override void Reset()
+    // {
+    //     base.Reset();
 
-        _image = GetComponent<Image>();
+    //     _image = GetComponent<Image>();
 
-        // Kill the default Selectable color/sprite/animation transition entirely.
-        transition = Transition.None;
-        targetGraphic=image;
+    //     // Kill the default Selectable color/sprite/animation transition entirely.
+    //     transition = Transition.None;
+    //     targetGraphic=image;
 
-        if (useCustomHoverVisual && normalSprite != null && _image != null)
-            _image.sprite = normalSprite;
+    //     if (useCustomHoverVisual && normalSprite != null && _image != null)
+    //         _image.sprite = normalSprite;
 
-    }
+    // }
 
 
     public override void OnPointerEnter(PointerEventData eventData)

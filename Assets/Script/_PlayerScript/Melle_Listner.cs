@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Melle_Listner : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class Melle_Listner : MonoBehaviour
     public float attackradius=1;
     public Transform attackpoint;
     public System.Action<Transform> on_HasTarget;
+    [SerializeField] UnityEvent OnTargetHit;
 
    
     public void DOShoot()
@@ -16,8 +18,10 @@ public class Melle_Listner : MonoBehaviour
 
         if (retval.Length > 0)
         {
+            OnTargetHit?.Invoke();
             foreach (var enemy in retval)
             {
+             if(melleSwing)
                melleSwing.HandleTarget(enemy.transform);
                on_HasTarget?.Invoke(enemy.transform);
             }

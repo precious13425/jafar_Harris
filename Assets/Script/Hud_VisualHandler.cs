@@ -4,35 +4,62 @@ using UnityEngine;
 using TMPro;
 using System;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class Hud_VisualHandler : MonoBehaviour
 {
+     [Header("player data and event")]
    [SerializeField] Player_SO player_so;
+   [SerializeField]GameUI_Event uiEvents;
+   [SerializeField]Progression_data progression_Data;
    [SerializeField]Gamdata_SO gamdata_SO;
-   
-   
-   //for the bullet visual
-   public DialoguePanel bulletText,cointext;
-
-[Header("Game over and world info")]
-   public CanvasGroup Information_UI;
-   public TMP_Text Information_text;
-   public float wait_time=3;
-
-    [Header("Playerhealth")]
-    public CanvasGroup DamageHud;
-    public float fadetime=3;
-    BarAnimator barAnimator=new BarAnimator();
-     public GameEvent OnPlayerHurt;
-
-
+   [Space]
+   [Header("Player Hud Ui")]
     public Slider healthslider;
     public TMP_Text healthtext;
+    public CanvasGroup DamageHud;
+   public DialoguePanel bulletText,cointext;
+    public float fadetime=3;
+    BarAnimator barAnimator=new BarAnimator();
+
+    Coroutine healthfade;
+   [Space]
+     public GameEvent OnPlayerHurt;
+
+   
+   [Space]
+   [Header("PauseMenu")]
+   public GameObject PauseMenu;
+   [SerializeField] bool ispaused;
+
+
+   public DialoguePanel FullwindowOpen;
+   
+   void HandlePause(bool v)
+    {
+        ispaused=v;
+
+        if (!PauseMenu)
+        return;
+
+        
+            PauseMenu.SetActive(ispaused);
+        if (ispaused)
+        {
+            PauseSystem.Free_Cursor();
+        }
+        else
+        {
+            PauseSystem.Lock_Cursor();
+        }
+        
+    }
+
+
+    public GameOver_System gameoversys;
    [SerializeField] bool isover;
 
 
-   public CanvasGroup gameovercvanvas;
-    Coroutine healthfade;
     IEnumerator Start()
     {
         yield return null;
@@ -44,18 +71,26 @@ public class Hud_VisualHandler : MonoBehaviour
         gamdata_SO.OnBulletChange+=BulletChanged;
         gamdata_SO.OnCoinChange+=coinchange;
         barAnimator.OnValueChanged+=UpdateHealth;
-
+        
+       // uiEvents.Onpause+=HandlePause;
+        PauseSystem.OnPauseChanged+=HandlePause;
 
         HandleStateChange(GameDirector.GameSate.calm);
         BulletChanged();
         coinchange();
         barAnimator.AnimateTo(1,.5f);
+        if (DamageHud)
+        {
+            DamageHud.gameObject.SetActive(false);
+        }
+
+       
 
       
-
     }
 
-  
+   
+
 
     private void coinchange()
     {
@@ -77,42 +112,26 @@ public class Hud_VisualHandler : MonoBehaviour
         }
     }
 
-
-    // void Update()
-    // {
-    //     UpdateHealth();
-    // }
-
-
-    
+ 
     private void HandleHurt()
     {
         if (DamageHud)
         {
+            DamageHud.gameObject.SetActive(true);
             DamageHud.alpha=1;
+
+
            if(healthfade!=null)
-           barAnimator.AnimateTo(player_so.health.GetnormalizedValue,0.5f);
-
             StopAllCoroutines();
-           healthfade=StartCoroutine(JfCorutine.LerpCanvas_Alpha(DamageHud,0,fadetime));
+           healthfade=StartCoroutine(JfCorutine.LerpCanvas_Alpha(DamageHud,0,fadetime
+           ,()=>DamageHud.gameObject.SetActive(false)));
         }
+        
+        barAnimator.AnimateTo(player_so.health.GetnormalizedValue,0.5f);
     }
 
-    public void Show_Information(string v)
-    {
-        Information_UI.alpha=1;
-        Information_text.text=$"[{v}]";
-        Invoke(nameof(DisableInformation),wait_time);
-         
-    }
-
-    void DisableInformation()
-    {
-        Information_UI.alpha=0;
-    }
-
-
-    public void UpdateHealth()
+   
+    void UpdateHealth()
     {
         //healthslider.value=player_so.health.GetnormalizedValue; 
         healthslider.value=barAnimator.CurrentValue;
@@ -126,11 +145,10 @@ public class Hud_VisualHandler : MonoBehaviour
             StaticUpdater.DelayedCall(() =>
             {
                 
-             if (gameovercvanvas)
+             if (gameoversys)
             {
-                gameovercvanvas.alpha=1;
-                gameovercvanvas.blocksRaycasts=true;
-                gameovercvanvas.interactable=true;
+                gameoversys.Open();
+                gameoversys.Setup("10/0");
             }
             },
             3);
@@ -138,20 +156,22 @@ public class Hud_VisualHandler : MonoBehaviour
         }
     }
 
- private void HandleStateChange(GameDirector.GameSate sate)
+
+     private void HandleStateChange(GameDirector.GameSate sate)
     {
         switch (sate)
         {
             case GameDirector.GameSate.calm:
                 break;
             case GameDirector.GameSate.excalation:
-            Show_Information("THe Spirits are Coming");
+            FullwindowOpen.SetDetail("THe Spirits are Coming",1);
+            FullwindowOpen.fadeout=true;
                 break;
             case GameDirector.GameSate.climax:
-            Show_Information("more Spirits are Coming");
+           // Show_Information("more Spirits are Coming");
                 break;
             case GameDirector.GameSate.boss:
-            Show_Information("THe Champion is coming");
+            FullwindowOpen.SetDetail("THe Champion is coming");
                 break;
         }
     }

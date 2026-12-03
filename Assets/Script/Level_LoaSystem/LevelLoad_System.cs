@@ -36,25 +36,14 @@ public class LevelLoad_System : MonoBehaviour
         yield return null;
     }
 
-    public void CallScene(int id)
-    {
-        fadeUi?.FadeInBlack(fadeintime, () =>
-        {
-            SceneManager.LoadScene(id);
-        });
-              
-        Faderoutine=StartCoroutine(fadeUi.callFade_ROutine());
+    public void CallScene(int id)=> SceneManager.LoadScene(id);
 
-    }
+   public void ReloadSCene()=>CallScene(SceneManager.GetActiveScene().name);
 
     void CallScene(string id)
     {
-        fadeUi?.FadeInBlack(fadeintime, () =>
-        {
-            SceneManager.LoadScene(id);
-        });
-        Faderoutine=StartCoroutine(fadeUi.callFade_ROutine());
-
+        SceneManager.LoadScene(id);
+        
     }
 
     void EmptyFade(bool fadeout=true)

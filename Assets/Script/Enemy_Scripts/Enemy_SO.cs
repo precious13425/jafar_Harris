@@ -16,10 +16,10 @@ public class Enemy_SO : ScriptableObject
     [Header("Rewards")]
     public float bulletrewardbase=1,coinrewardbase=1;
     
-    public Pooltype GEt_health(float level)
+    public float GEt_health(float level)
     {
         
-            return new Pooltype(Health_Start+level*2);
+        return  Health_Start+level*2;
         
     }
 

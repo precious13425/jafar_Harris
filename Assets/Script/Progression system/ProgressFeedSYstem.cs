@@ -12,11 +12,14 @@ public class ProgressFeedSYstem : Jf_Singleton<ProgressFeedSYstem>
 
     public TMP_Text DebtLevel,DebtCost;
     public Button Pay_btn;
+    Progression_data progression_Data;
 
 
     void Start()
     {
         tryFeed();
+       // progression_Data.OnLevelChanged+=HandleLevelUp;
+
         
         if (debtData)
         {

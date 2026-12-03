@@ -13,7 +13,7 @@ public class ActionHitBox : MonoBehaviour
     Transform myroot_transform;
    
    [SerializeField] LayerMask hitLayer;
-    [SerializeField] UnityEvent OnTargetHit;
+    [SerializeField] UnityEvent  Onspawn,OnTargetHit,OnTimeElaspe;
 
     public Queue<Transform> attackedenemies=new Queue<Transform>();
     
@@ -38,6 +38,10 @@ public class ActionHitBox : MonoBehaviour
         buffer=new Collider[12];
     }
 
+    private void OnEnable() {
+        Onspawn?.Invoke();
+    }
+
 
     //runthis logic at update
     Collider[]buffer;
@@ -60,7 +64,7 @@ public class ActionHitBox : MonoBehaviour
                 OnUnitHit?.Invoke(gm);
                 attackedenemies.Enqueue(gm);
                 OnTargetHit?.Invoke();
-                Debug.Log("i hit"+ gm.name);
+//                Debug.Log("i hit"+ gm.name);
 
                 //
             } 

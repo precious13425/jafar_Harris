@@ -87,6 +87,14 @@ public  static  class Jf_Extensions
         return retval;
     }
 
+ internal static bool CompareLayer(this Transform data, LayerMask targetlayer)
+    {
+        
+        
+         var retval= data.gameObject.layer<<targetlayer;
+        return retval!=0;
+    }
+
     
     #region  check range extensions and toogle object
       public static bool InRange(this Transform T,Vector3 targetpos,float mindis)
@@ -499,7 +507,38 @@ public abstract class Jf_Singleton<T> : MonoBehaviour where T:MonoBehaviour
         }
         ins= this as T;
 
+///        print("ssdawakecall");
+        On_awake();
+    }
+
+      public virtual void On_awake()
+    {
+        
+    }
+
+}
+
+public abstract class Jf_Singleton_Persistent<T> : MonoBehaviour where T:MonoBehaviour
+{
+    public static T ins;
+
+    public virtual void Awake()
+    {
+        if (ins != null)
+        {
+            Destroy(this);
+            return;
+        }
+        ins= this as T;
+
         print("ssdawakecall");
+        DontDestroyOnLoad(gameObject);
+        On_awake();
+    }
+
+    public virtual void On_awake()
+    {
+        
     }
 
 }

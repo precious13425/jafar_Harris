@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerManager : MonoBehaviour,Idamagable
 {
@@ -23,6 +24,7 @@ public class PlayerManager : MonoBehaviour,Idamagable
     public Shoot_Component gunShoot;
 
     public staminaSystem staminaSys;
+    public UnityEvent OnPlayerDead;
 
 
     void Awake()
@@ -66,9 +68,10 @@ public class PlayerManager : MonoBehaviour,Idamagable
         //check if target exist
         if (result.target != null)
         {
-            result.target.Take_Damage(playerdata.getGunDamage());
+            result.target.Take_Damage(playerdata.getAxeDamage());
             playerdata.current_bulletcount.AddValue(GetBullet(target)); 
             gamdata_SO.OnBulletChange?.Invoke();
+            
    
         }
         
@@ -142,14 +145,19 @@ public class PlayerManager : MonoBehaviour,Idamagable
 
     public void Take_Damage(float val)
     {
-        if (playerdata.health.isempty)
-        {
-         Gamdata_SO.isaggro=false;   
+        if(playerdata.health.isempty)
         return;
-        }
         
         playerdata.health.Remove_Value(1);
         OnPlayerHurt?.OnRaise();
+
+        if (playerdata.health.isempty)
+        {
+         Gamdata_SO.isaggro=false;  
+         OnPlayerDead?.Invoke(); 
+        return;
+        }
+        
     }
 
     public bool Is_alive()

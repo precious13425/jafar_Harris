@@ -2,39 +2,31 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PopUPManager : MonoBehaviour
+public class PopUPManager : Jf_Singleton<PopUPManager>
 {
-   public static PopUPManager instance;
-   
-
-    void Awake()
-    {
-        if(instance==null)
-        instance=this;
-    }
     public Transform PopupPrefab;
     public Transform SpawnParent;
 
 
-    void DoPopUp(string newmsg,Vector3 sp_pos)
+    void DoPopUp_UI(string newmsg,Vector3 sp_pos)
     {
         var newpos=Camera.main.WorldToScreenPoint(sp_pos);
        var spawnedprefab= PopupPrefab.SpawnAt(newpos);
+       if(SpawnParent)
         spawnedprefab.parent=SpawnParent;
 
-        //get the tmp pro through ui master
-    //    var mesgUi= spawnedprefab.GetComponent<UiMaster>();
-    //     if (mesgUi)
-    //     {
-    //         mesgUi.SetText(newmsg);
-    //     }
     
     }
 
-
-    public static void Do_PopUp(string tipMsg,Vector3 sp_position)
+    void DoPopUp(string newmsg,Vector3 sp_pos)
     {
-        instance.DoPopUp(tipMsg,sp_position);
+       var spawnedprefab= PopupPrefab.SpawnAt(sp_pos);
+    }
+
+
+    public static void Do_DamagePopup(string tipMsg,Vector3 sp_position)
+    {
+        ins.DoPopUp(tipMsg,sp_position);
     }
 
 }

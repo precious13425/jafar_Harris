@@ -4,12 +4,14 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class StatDamager_COmp : MonoBehaviour,Idamagable
+public class StatDamager_COmp : MonoBehaviour
 {
    [Header("Hud Variables")]
+   public bool isbossEnemy;
     public Slider healthslider;
     public TMP_Text healthtext;
     public CanvasGroup healthcanvas;
+
     BarAnimator barAnimator=new BarAnimator();
    
 
@@ -31,6 +33,7 @@ public class StatDamager_COmp : MonoBehaviour,Idamagable
       healthval=maxhealth;
       barAnimator.OnValueChanged+=HandleChange;
       UpdateHealth();
+
    }
 
     private void HandleChange()
@@ -43,8 +46,11 @@ public class StatDamager_COmp : MonoBehaviour,Idamagable
       if(energy.isempty)
       return;
       
-       energy.Remove_Value(1);
+      
+       energy.Remove_Value(val);
        OnHurt?.Invoke();
+
+      
       if (energy.isempty)
       {
          
@@ -61,6 +67,19 @@ public class StatDamager_COmp : MonoBehaviour,Idamagable
 
  public void UpdateHealth()
     {
+      if(!healthcanvas)
+      return;
+       if (isbossEnemy)
+      {
+         BossEnemyVisual.OnValueChanged?.Invoke(new value_changedstruct
+         {
+          enemyName=$"bOSS EMANDA",
+          currentval=energy.getvalue,maxval=energy.get_MaxValue,
+          normalizedvalue=energy.GetnormalizedValue
+         });
+
+      }
+
       if (energy.isempty)
          {
            StopAllCoroutines();
@@ -69,7 +88,7 @@ public class StatDamager_COmp : MonoBehaviour,Idamagable
          //show GameOver
          }
 
-
+      
        healthcanvas.alpha=1;
         // healthslider.value=energy.GetnormalizedValue; 
         barAnimator.AnimateTo(energy.GetnormalizedValue,1);

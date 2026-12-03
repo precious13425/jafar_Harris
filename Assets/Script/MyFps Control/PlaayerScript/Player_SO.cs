@@ -11,20 +11,31 @@ public class Player_SO : ScriptableObject
    
    [SerializeField]GameObject PlayerPrefab;
     Transform playerTransform;
-    [SerializeField] float playerLevel=1, Bullet_count_start,Health_Start,gundamage_base=3,axedamage_base=1;
+    [SerializeField] float Bullet_count_start,health_base,gundamage_base=3,axedamage_base=1;
+     [NonSerialized] float healthmodifier,gun_damageModifier,axedamage_modifier;
     [SerializeField] float staminastart=10;
     public float axe_StaminaCost=3;
     
     [NonSerialized]public Pooltype health;
     [NonSerialized]public Pooltype current_bulletcount;
     
+    [SerializeField]Progression_data progression_Data;
+   
 
+    public float GetLevel()
+    {
+        if (progression_Data != null)
+        {
+            return progression_Data.Level;
+        }
+        return 10000000000;
+    }
 
     public void NewPlayer(Transform mytransform)
     {
         playerTransform=mytransform;
         current_bulletcount=new Pooltype(Bullet_count_start);
-        health=new Pooltype(Health_Start,true);
+        health=new Pooltype(GetNewHealth(),true);
     }
 
     public Transform GetPlayer=>playerTransform;
@@ -42,39 +53,23 @@ public class Player_SO : ScriptableObject
        return player_T;
     }
 
-    internal float getGunDamage()
-    {
-       return gundamage_base+axeMultiplier();
-    }
+    internal float getGunDamage() => gundamage_base + gun_damageModifier;
 
-    private float axeMultiplier()
-    {
-        return 3.5f*Getlevel();
-    }
+    internal float GetNewHealth() => health_base + healthmodifier;
+    internal float getAxeDamage() => axedamage_base + axedamage_modifier;
 
-    internal float GetAxeDamage()
-    {
-        return axedamage_base+GunMultiplier();
-    }
+    public void Modifie_Health(float baseval) => healthmodifier += baseval;
 
-    private float GunMultiplier()
-    {
-        return 2*Getlevel();
-    }
 
-    public float Getlevel()
-    {
-        return playerLevel;
-    }
+    public void Modifie_GunDamage(float baseval) => gun_damageModifier += baseval;
 
-     public void SetLevel(float val)
-    {
-        playerLevel=val;
-    }
 
-     public float getStamina()
+    public void Modifie_axeDamage(float baseval) => axedamage_modifier += baseval;
+
+
+    public float getStamina()
     {
-        return staminastart+(playerLevel*3);
+        return staminastart+(GetLevel()*3);
     }
     #endregion
 

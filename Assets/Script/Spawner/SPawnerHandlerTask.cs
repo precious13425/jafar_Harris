@@ -11,7 +11,7 @@ public class SPawnerHandlerTask : MonoBehaviour
     GameDirector gameDirector;
     WaveData curdata;
    [SerializeField] float curspawncount;
-   [SerializeField] Transform[] spawnpoints;
+   [SerializeField] ParticleTrigger[] spawnpoints;
 
 
 
@@ -65,8 +65,10 @@ public class SPawnerHandlerTask : MonoBehaviour
         {
             for (int i = 0; i < item.getcount(); i++)
             {
+                var newpos=Getposition;
+                yield return new WaitForSeconds(1);
                 var dm=_EnemyManager.SpawnPlayer(item.enemy_SO,1);
-                dm.position=Getposition;
+                dm.position=newpos;
                 curspawncount++;
 
                 yield return null;
@@ -86,15 +88,18 @@ public class SPawnerHandlerTask : MonoBehaviour
             {
                 return transform.position;
             }
-            return spawnpoints[UnityEngine.Random.Range(0,spawnpoints.Length)].position;
+            
+            var dm= spawnpoints[UnityEngine.Random.Range(0,spawnpoints.Length)];
+            dm.StartVFX(3);
+            return dm.transform.position;
         }
     }
 
     void OnDestroy()
     {
-        gameDirector.OnStateChange-=HandleStateChange;
+      if(gameDirector)  gameDirector.OnStateChange-=HandleStateChange;
     }
 
 
-
+ 
 }

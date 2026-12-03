@@ -11,11 +11,12 @@ public class Mob_brain : MonoBehaviour
     [Header("Attack Variables")]
     public bool attackready;
     [SerializeField]float Damage_Amount=1,stoppingDistance=3;
-   public MelleSwing actionHitBox;
+   public Melle_Listner melle_attack;
    [SerializeField]float att_time=2;
-   [SerializeField]Jf_Utils.Jf_timer attack_timer;
+   Jf_Utils.Jf_timer attack_timer;
    
    public int  PHASE=1;
+   public bool caninterrupt_attack=true;
    //JfCorutine jfCorutine=new JfCorutine();
 
 
@@ -29,8 +30,7 @@ public class Mob_brain : MonoBehaviour
     {
         attack_timer=new Jf_Utils.Jf_timer(att_time);
          //setup attack hitbox
-     actionHitBox.SetUp(manager.HandleTarget);
-
+      melle_attack.on_HasTarget+=manager.HandleTarget;
     }
 
     void Update()
@@ -41,29 +41,19 @@ public class Mob_brain : MonoBehaviour
       if(!Gamdata_SO.isaggro)
       return;
 
-      DOLogic();
+     // DOLogic();
+     TryAttack();
     }
 
-    public virtual void DOLogic()
-   {
-      //UpdateAttackTime();
 
-      
-      TryAttack();
-     // TryMove();
+   public void TryInterrupt(){
+      if(caninterrupt_attack)
+      bossAttackSystem.Cancel();
    }
 
-   void UpdateAttackTime()
-   {
-      
-      if (attack_timer.UpdateTimer_bool(Time.deltaTime) && !attackready)
-      {
-         attackready=true;
-      }
+    bool hasWaitElasped() => attack_timer.UpdateTimer_bool(Time.deltaTime);
 
-   }
-
-   void TryMove()
+    void TryMove()
    {
       if (manager.distanceToPlayer > stoppingDistance)
       {
@@ -78,20 +68,58 @@ public class Mob_brain : MonoBehaviour
 
    void TryAttack()
    {
-
+      //is enemy busy attacking
       if (bossAttackSystem.IsBusy) {
          transform.rotation=Quaternion.LookRotation(manager.getTarget.position-transform.position);
          return;
       }
 
+      //chose next attack
        var next = bossAttackSystem.Pick(manager.distanceToPlayer, PHASE);
 
+       //  Start next attack
        if (next != null)
+      {
         bossAttackSystem.Begin(next);
-         else TryMove();
+      }
+      else
+      {
+        // TryMove();
+         MoveToPosition(manager.getTarget.position,true);
+      }
+         
 
      
       
+   }
+
+
+
+   bool MoveToPosition(Vector3 pos,bool facedir=true)
+   {
+      if(transform.InRange(pos,stoppingDistance))
+      return true;
+      mover.SetMovePosition(pos,chaseSpeed);
+      footstep.PlayFootstepSounds(footstepdelay);  
+
+      if (facedir)
+      {
+      transform.rotation=Quaternion.LookRotation(manager.getTarget.position-transform.position);
+
+      }
+      return false;
+   }
+
+   bool MoveUntil( Vector3 dir ,bool facedir=true)
+   {
+      if (hasWaitElasped())
+      {
+         return true;
+      }
+
+       MoveToPosition(dir,facedir);
+       return false;
+
    }
 
 

@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class _EnemyManager : MonoBehaviour,Ireward_able
+public class _EnemyManager : MonoBehaviour,Ireward_able,Idamagable
 {
 
    #region  Variables
@@ -19,6 +19,8 @@ public class _EnemyManager : MonoBehaviour,Ireward_able
    public bool isAiActive;
     [SerializeField]float healthval;
     public StatDamager_COmp mystats;
+   public Popup_SubComponent damage_Popup;
+
    public Transform getTarget=>target.GetPlayer;
 
 
@@ -34,7 +36,8 @@ public class _EnemyManager : MonoBehaviour,Ireward_able
 
       //setuphealth
       mystats.OnValChange+=Handle_Damage;
-      mystats.SetUp(healthval);
+     float  hpval=enemy_SO?enemy_SO.GEt_health(Level):healthval;
+      mystats.SetUp(hpval);
       
 
     }
@@ -164,7 +167,29 @@ public class _EnemyManager : MonoBehaviour,Ireward_able
       isAiActive=true;
     }
 
-  
+    public bool Is_alive()
+    {
+      return mystats.Is_alive();
+    }
+
+    public void Take_Damage(float val)
+    {
+      //calculate damage received based on stats
+      mystats.Take_Damage(val);
+
+      //do pop up from manager static class
+        //do popup damage
+      if(damage_Popup) damage_Popup.CallPopUp(val.ToString(),transform.position+Vector3.up);
+
+     
+    }
+
+    public Transform GetTransform()
+    {
+      return transform;
+    }
+
+
     #endregion
 
 }
@@ -174,4 +199,9 @@ public interface Ireward_able
    (float coin, float bullet) GetRewardval();
 }
 
+public struct value_changedstruct
+{
+   public float maxval,currentval,normalizedvalue;
+   public string enemyName;
+}
    
